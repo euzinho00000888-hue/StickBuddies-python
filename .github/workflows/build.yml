@@ -1,0 +1,29 @@
+name: Gerar EXE
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: pip install -r requirements.txt pyinstaller
+      - name: Criar o exe (com o Node junto, para eles programarem)
+        shell: pwsh
+        run: |
+          $node = (Get-Command node).Source
+          pyinstaller --onefile --noconsole --collect-all soundcard --name StickBuddies --add-data "index.html;." --add-data "*.js;." --add-binary "$node;." stickbuddies.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: StickBuddies-windows
+          path: dist/StickBuddies.exe
+          if-no-files-found: error
