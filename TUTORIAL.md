@@ -33,7 +33,7 @@ O envio já dispara o Actions. Espere cerca de um minuto para aparecer e rode:
     gh run download -n StickBuddies-windows -D exe
     start exe
 
-Coloque o `StickBuddies.exe` em uma pasta própria: ele salva a memória e a configuração ao lado dele.
+O download é uma pasta: mantenha o `StickBuddies.exe` junto da pasta `_internal`. A memória e a configuração ficam ao lado do exe.
 
 ## 5. Depois de mudar algo
 

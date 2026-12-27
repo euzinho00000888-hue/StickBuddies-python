@@ -21,9 +21,9 @@ jobs:
         shell: pwsh
         run: |
           $node = (Get-Command node).Source
-          pyinstaller --onefile --noconsole --collect-all soundcard --name StickBuddies --add-data "index.html;." --add-data "*.js;." --add-binary "$node;." stickbuddies.py
+          pyinstaller --onedir --noconsole --collect-all soundcard --name StickBuddies --add-data "index.html;." --add-data "*.js;." --add-binary "$node;." stickbuddies.py
       - uses: actions/upload-artifact@v6
         with:
           name: StickBuddies-windows
-          path: dist/StickBuddies.exe
+          path: dist/StickBuddies/
           if-no-files-found: error
